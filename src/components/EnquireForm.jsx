@@ -330,7 +330,7 @@ export default function EnquireForm({
     // state — we guide them, with the mailto as a visible link they choose.
     if (!FORMSPREE_READY) {
       setNotice(
-        `The reply card is not wired up just yet. Use the pre-filled email below, or write to ${EMAIL} directly.`,
+        `Sending from this page is down for now. The pre-filled email below has all your answers, or write to ${EMAIL} directly.`,
       )
       setMailtoVisible(true)
       return

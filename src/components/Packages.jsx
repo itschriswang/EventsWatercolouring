@@ -386,7 +386,7 @@ export default function Packages() {
                 })}
               </span>
               <span className="mt-1.5 block text-[1rem] leading-[1.55] text-ink-soft">
-                Booking, travel, timing and materials, all answered plainly.
+                Booking, travel, timing and materials.
               </span>
             </span>
           </span>
