@@ -410,10 +410,11 @@ export default function EnquireForm({
           <h2 className="display-lg mt-5 text-ink">
             {title[0]}
             <br />
-            {/* The inherited display glow (a warm near-white backlight) washes
-                a transparent gradient-clipped fill out to almost nothing —
-                same reason the hero's own "painted" drops it. */}
-            <em className="text-hero-flow [text-shadow:none]">{title[1]}</em>
+            {/* Solid, in the same olive as every other emphasised heading word
+                (SplitText's emphasis colour). It was filled with the rainbow
+                wash the Enquire pills wear, which made a heading look like a
+                button; the gradient is kept for the one thing you press. */}
+            <em style={{ color: 'var(--emph-color, var(--c-terracotta))' }}>{title[1]}</em>
           </h2>
           <p className="mt-6 max-w-sm leading-relaxed text-ink-soft">{ENQUIRY.intro}</p>
           {/* The address, with a copy action beside it — a visitor who would

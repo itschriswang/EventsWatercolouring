@@ -2,7 +2,6 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useState, useEffect, useRef, useId } from 'react'
 import { SPRING, ENQUIRE_HREF } from '../lib/site.js'
 import { NAV } from '../content.js'
-import { Drop } from './Label.jsx'
 import useCurrentSection from '../hooks/useCurrentSection.js'
 
 const EASE = [0.25, 1, 0.5, 1]
@@ -242,25 +241,17 @@ export default function SiteHeader({ revealed, className = '', enquireHref = ENQ
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // "You are here": the section currently under the reading zone, named with
-  // the words that section prints at its own top (see useCurrentSection, and
-  // SECTIONS in content.js).
-  //
-  // This is the fix for the page not saying which section you are in. A
-  // section announces itself once, in a display title that scrolls away within
-  // a screen or two, and the nav could only ever light one of five edited
-  // destinations — nothing at all while you read the evening timeline or filled
-  // in the enquiry form. The header now carries the name for as long as you are
-  // in it, in the section's own words and its own accent.
-  //
-  // MobileNav lights its dock from the same hook, because this header is
-  // `hidden md:block` and a phone would otherwise get no answer at all.
+  // Which section is under the reading zone (see useCurrentSection). It used
+  // to drive a second "you are here" mark too: the section's name beside the
+  // wordmark, in the same bar as the nav underline and right above the
+  // section's own eyebrow, so a visitor read the same word three times. The
+  // underline is the one mark left. MobileNav lights its dock from the same
+  // hook, so desktop and phone still give one answer.
   const current = useCurrentSection()
 
-  // The nav underline reads the same answer as the running head. It had its
-  // own observer with a slightly different reading zone, so crossing a
-  // boundary the header said PACKAGES while the underline still sat on About:
-  // two "you are here" marks in one bar, disagreeing. One hook, one answer.
+  // The underline reads this hook rather than an observer of its own. It had
+  // one with a slightly different reading zone, and the two disagreed at
+  // section boundaries. One hook, one answer.
   // Hrefs are root-relative (`/#offerings`), so this also matches from /faq/.
   const active = current ? `/#${current.id}` : null
 
@@ -328,50 +319,6 @@ export default function SiteHeader({ revealed, className = '', enquireHref = ENQ
             </span>
           </a>
 
-          {/* The section you are reading, seated beside the wordmark like a
-              running head on a printed spread. Only once the page is scrolled:
-              at the top the hero is the whole answer, and a marker there would
-              just be naming the thing already filling the screen.
-
-              The orchid drop comes along, tinted with that section's own
-              accent, because it is the same glyph the section wears on the
-              page — the mark, the words and the colour all repeat, so the
-              header reads as an echo of where you are rather than as a second,
-              competing label.
-
-              It shrinks and clips rather than shoving the nav around at narrow
-              desktop widths, and only appears from `lg` up, where there is real
-              room between the wordmark and the nav to put it. */}
-          <div
-            aria-hidden="true"
-            className="ml-4 hidden min-w-0 items-center gap-2.5 lg:flex"
-            style={{
-              opacity: scrolled && current ? 1 : 0,
-              transform: `translateX(${scrolled && current ? '0' : '-6px'})`,
-              transition:
-                'opacity 0.45s cubic-bezier(0.25,1,0.5,1), transform 0.45s cubic-bezier(0.25,1,0.5,1)',
-            }}
-          >
-            <span className="h-3.5 w-px shrink-0 bg-line" />
-            {current && (
-              // Keyed on the section, so crossing a boundary remounts the label
-              // and it rises into place. No AnimatePresence: the two names are
-              // different widths, so holding both in the same slot would have to
-              // either reserve the wider one or jostle the wordmark mid-swap.
-              <motion.span
-                key={current.id}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.32, ease: EASE }}
-                className="flex min-w-0 items-center gap-1.5"
-              >
-                <Drop className="h-4 w-auto shrink-0" gradient={current.gradient} />
-                <span className="truncate font-mono text-[0.7rem] uppercase tracking-[0.2em] text-ink">
-                  {current.label}
-                </span>
-              </motion.span>
-            )}
-          </div>
         </div>
 
         {/* Section nav */}

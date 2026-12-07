@@ -15,9 +15,9 @@ import usePinchZoomed from '../hooks/usePinchZoom.js'
  * front in one reading column reads better here than a wall of collapsed
  * toggles would.
  *
- * The list is set as a card catalogue: each question is an index card cut
- * with the same tab silhouette as the homepage folders (FolderCell), the tab
- * carrying its running number as the index cut. The cards flow with easy,
+ * The list is set as a card catalogue: each question is a plain paper card
+ * (FolderCell without a tab). They used to carry Q.01 to Q.14 on an index tab,
+ * a catalogue number nobody looks a question up by. The cards flow with easy,
  * airy gaps while you read, then FILE THEMSELVES as you scroll: each card is
  * `position: sticky`, so once it reaches the top of the page it parks just
  * below the header and the next card slides up and stacks over it — the
@@ -55,7 +55,7 @@ const CARD_SHADOW =
 // The chartreuse pair the FAQ's tabs and eyebrow already use.
 const TAB_GRADIENT = ['#F2E982', '#BCB438']
 
-function FaqCard({ item, i, number, reduce }) {
+function FaqCard({ item, i, reduce }) {
   // Same pinch-zoom bypass every other whileInView component carries: iOS
   // pinching can strand a scroll reveal at opacity 0, and this was the one
   // page missing it — a blank FAQ on the most mobile-read page.
@@ -86,10 +86,6 @@ function FaqCard({ item, i, number, reduce }) {
     >
       <FolderCell
         as="div"
-        // Numbering runs across the whole page, not per drawer, so "Q.09" still
-        // means the ninth question on the page and the tabs never repeat.
-        label={`Q.${String(number).padStart(2, '0')}`}
-        gradient={TAB_GRADIENT}
         bg="#F7F4EF"
         shadow={CARD_SHADOW}
         // More air between the tab band and the question than the tight
@@ -162,10 +158,6 @@ function JumpNav({ reduce }) {
 export default function Faq() {
   const reduce = useReducedMotion()
   const zoomed = usePinchZoomed()
-  // Question numbers run continuously across the drawers, so the tab cuts read
-  // as one catalogue rather than four restarting at Q.01.
-  let n = 0
-
   return (
     <section id="faq" className="relative w-full px-[5vw] pt-[clamp(1rem,3vw,2rem)] pb-[clamp(5.5rem,11vw,10rem)]">
       <div className="relative z-10">
@@ -204,12 +196,9 @@ export default function Faq() {
             </motion.h2>
 
             <ul className="mb-[clamp(3.5rem,8vw,6rem)] [--faq-step:0.7rem] [--faq-stick:1.25rem] md:[--faq-stick:4.75rem]">
-              {cat.items.map((item, i) => {
-                n += 1
-                return (
-                  <FaqCard key={item.q} item={item} i={i} number={n} reduce={reduce} />
-                )
-              })}
+              {cat.items.map((item, i) => (
+                <FaqCard key={item.q} item={item} i={i} reduce={reduce} />
+              ))}
             </ul>
           </section>
         ))}

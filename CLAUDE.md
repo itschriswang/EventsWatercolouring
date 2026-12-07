@@ -81,9 +81,11 @@ per frame over ~1,850 elements. The two 1px hero scroll-cue hairlines were
 therefore setting the frame budget for every section on the page, and
 `repeat: Infinity` meant they kept charging it with the hero 10,000px off
 screen. As `@keyframes` the same pulse runs on the compositor for nothing, and
-the reduced-motion safety net in `index.css` freezes it for free. Fireflies and
-`.scroll-tick` are the pattern; reach for framer only when an animation has to
-start, stop or interpolate on state.
+the reduced-motion safety net in `index.css` freezes it for free. Fireflies are
+the pattern; reach for framer only when an animation has to start, stop or
+interpolate on state. (The hairlines themselves later stopped pulsing
+altogether: a loop that reports nothing is an unmotivated move however cheaply
+it runs.)
 
 The tell is cheap to check: watch attribute writes during a scroll
 (`MutationObserver` on `style`, subtree) — on a healthy page nothing should
