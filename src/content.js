@@ -28,6 +28,10 @@ export const HERO = {
   // (Hero.jsx bolds the first half in full ink). One string could only be one
   // weight, and at the footnote size it used to render at, the number a couple
   // is actually scanning for was the same whisper as the sentence carrying it.
+  // Captions under the two hero cards. They read "No. 001 · Wedding" and
+  // "No. 002 · Bouquet": catalogue numbers for a catalogue that does not
+  // exist. The word under each card is the part a visitor reads.
+  captions: ['Wedding', 'Bouquet'],
   notePrice: 'From $1000.',
   noteReply: 'Every enquiry answered personally, usually within a few days.',
 }
@@ -633,6 +637,7 @@ export const CORPORATE = {
   emphasis: 'painted',
   lede: 'I paint your guests live in watercolour, right in the room. People stop to watch, and every painting is handed over before anyone leaves.',
   note: 'Based in Melbourne, regularly in Sydney, travelling Australia-wide.',
+  heroCaption: 'Studio study, on cotton paper',
   cta: 'Enquire about your event',
 
   // The borrowed portrait-and-kit stage from the homepage — introduced here

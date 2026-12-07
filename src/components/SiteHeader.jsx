@@ -226,7 +226,6 @@ function BookMenu({ item, isActive }) {
 export default function SiteHeader({ revealed, className = '', enquireHref = ENQUIRE_HREF }) {
   const reduce = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState(null)
 
   // Compress the header once the page is scrolled past the fold. The two
   // thresholds are deliberate hysteresis: compressing changes the header's
@@ -243,31 +242,6 @@ export default function SiteHeader({ revealed, className = '', enquireHref = ENQ
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the nav link whose section is currently in the reading zone.
-  // Hrefs are root-relative (e.g. `/#offerings`) so the same nav also works
-  // from other static pages like /faq/ — match by element, not by stripping
-  // a leading '#' (which would mangle the '/' prefix).
-  useEffect(() => {
-    const sections = NAV
-      .filter((n) => n.href.includes('#'))
-      .map((n) => ({ href: n.href, el: document.getElementById(n.href.split('#')[1]) }))
-      .filter((s) => s.el)
-    if (!sections.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return
-          const match = sections.find((s) => s.el === e.target)
-          if (match) setActive(match.href)
-        })
-      },
-      { rootMargin: '-15% 0px -75% 0px', threshold: 0 }
-    )
-    sections.forEach((s) => observer.observe(s.el))
-    return () => observer.disconnect()
-  }, [])
-
   // "You are here": the section currently under the reading zone, named with
   // the words that section prints at its own top (see useCurrentSection, and
   // SECTIONS in content.js).
@@ -282,6 +256,13 @@ export default function SiteHeader({ revealed, className = '', enquireHref = ENQ
   // MobileNav lights its dock from the same hook, because this header is
   // `hidden md:block` and a phone would otherwise get no answer at all.
   const current = useCurrentSection()
+
+  // The nav underline reads the same answer as the running head. It had its
+  // own observer with a slightly different reading zone, so crossing a
+  // boundary the header said PACKAGES while the underline still sat on About:
+  // two "you are here" marks in one bar, disagreeing. One hook, one answer.
+  // Hrefs are root-relative (`/#offerings`), so this also matches from /faq/.
+  const active = current ? `/#${current.id}` : null
 
   // Page-link nav items (no '#', e.g. '/faq/') are active by pathname match
   // rather than scroll position, since there's nothing to observe for them.

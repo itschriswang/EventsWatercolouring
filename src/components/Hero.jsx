@@ -324,7 +324,7 @@ export default function Hero({ revealed }) {
                     {/* 13px, sentence case: the Mynerve floor. These were 11px
                         uppercase at 0.14em, the smallest text in the hero. */}
                     <figcaption className="bg-paper px-3 py-2 font-mono text-[0.8125rem] tracking-[0.02em] text-ink-soft">
-                      No. 001 · Wedding
+                      {HERO.captions[0]}
                     </figcaption>
                   </div>
                 </motion.figure>
@@ -363,7 +363,7 @@ export default function Hero({ revealed }) {
                       />
                     </picture>
                     <figcaption className="bg-paper px-3 py-2 font-mono text-[0.8125rem] tracking-[0.02em] text-ink-soft">
-                      No. 002 · Bouquet
+                      {HERO.captions[1]}
                     </figcaption>
                   </div>
                 </motion.figure>
