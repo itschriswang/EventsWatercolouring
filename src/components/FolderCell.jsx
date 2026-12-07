@@ -21,7 +21,13 @@ import { SPRING } from '../lib/site.js'
  *
  * Props:
  *   as        — wrapper element ('div' | 'article' | 'a' …), rendered via motion
- *   label     — the tab label (short: it reads as a folder index cut)
+ *   label     — the tab label (short: it reads as a folder index cut). Omit it
+ *               for a plain rounded card with no tab: a tab that repeats the
+ *               heading under it ("THE PACKAGE" above "Live on the day", "FAQ"
+ *               above "Read the FAQ", Q.01 above a question) says the card's
+ *               name twice and tells nobody anything. A tab earns its place
+ *               only where it IS the heading (Add-ons) or names the section
+ *               (the evening timeline).
  *   labelAs   — element for the label ('span' default; 'h3' when it's the card's heading)
  *   gradient  — orchid Drop tint, matching the section accent
  *   tone      — 'paper' (cream cards) or 'dusk' (the dark timeline) — sets label + shadow
@@ -116,7 +122,8 @@ export default function FolderCell({
 }) {
   const Wrapper = motion[as] || motion.div
   const reduce = useReducedMotion()
-  const auto = !tabWidth
+  const tabbed = !!label
+  const auto = tabbed && !tabWidth
   const cellVars = { background: bg }
   if (tabWidth) cellVars['--fc-tab-w'] = tabWidth
 
@@ -182,6 +189,7 @@ export default function FolderCell({
           wrapper's drop-shadow filter, so the shadow silhouette includes the
           poking paper — the folder casts one shadow, contents and all. */}
       {peek &&
+        tabbed &&
         PEEK_SHEETS.map((s, i) => (
           <motion.span
             key={i}
@@ -193,9 +201,14 @@ export default function FolderCell({
             style={{ top: '2.25rem', background: sheetTints[i % sheetTints.length], ...s.style }}
           />
         ))}
-      <div ref={cellRef} className={'folder-cell relative h-full ' + cellClassName} style={cellVars}>
+      <div
+        ref={cellRef}
+        className={'folder-cell relative h-full ' + (tabbed ? '' : 'folder-cell--plain ') + cellClassName}
+        style={cellVars}
+      >
         {bloom}
         {/* Tab label, seated in the top-left tab region. */}
+        {tabbed && (
         <span
           ref={labelRef}
           className="pointer-events-none absolute left-0 top-0 z-20 flex items-center gap-1.5 pl-[1.4rem] pr-4"
@@ -215,10 +228,15 @@ export default function FolderCell({
             {label}
           </LabelAs>
         </span>
+        )}
         <div
           className={'relative z-10 ' + contentClassName}
           // Content clears the tab band, plus `topGap` of breathing room below it.
-          style={{ paddingTop: `calc(var(--fc-tab-h) + ${topGap})` }}
+          // Without a tab there is no band to clear, and topGap was tuned as
+          // the gap under one, so a plain card takes at least its side inset.
+          style={{
+            paddingTop: tabbed ? `calc(var(--fc-tab-h) + ${topGap})` : `max(${topGap}, 1.5rem)`,
+          }}
         >
           {children}
         </div>

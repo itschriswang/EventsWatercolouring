@@ -682,6 +682,14 @@
       );
     }
   }
+
+  /* A folder cell with no label: the same card, without the tab. Still a clip
+     rather than a bare border-radius, so the bloom stays inside the corners. */
+  .folder-cell.folder-cell--plain {
+    --fc-tab-h: 0rem;
+    border-radius: var(--fc-body-r);
+    clip-path: inset(0 round var(--fc-body-r));
+  }
 }
 
 @layer utilities {
@@ -857,8 +865,12 @@
      XORed together leave just that ring paintable, so the gradient
      background only ever renders as a hairline, never a fill — works at any
      aspect ratio since it's ordinary box painting, not a fixed SVG viewBox.
-     The angle keeps drifting via @property so the gradient itself slowly
-     turns rather than sitting static. */
+
+     It sits still. It used to turn once every 14s, forever, on the planner's
+     hour buttons: a loop that said nothing about the buttons' state (they
+     were not changing) and that this file itself called imperceptible in
+     normal use. A ring moves only when it reports something, which is what
+     `.gradient-frame-live` below is for. */
   .gradient-frame {
     /* The conic must be spelled out here, angle-first — see the
        `--hero-emphasis-conic-stops` note up top for the Chromium repaint
@@ -872,13 +884,6 @@
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
-    animation: gf-rotate 14s linear infinite;
-  }
-
-  @keyframes gf-rotate {
-    to {
-      --gf-angle: 360deg;
-    }
   }
 
   /* Firefly motes in the dusk folder (see Fireflies.jsx). Each mote sets its
@@ -901,57 +906,12 @@
       opacity: 0.7;
     }
   }
-
-  /* The hero's scroll-cue hairlines, pulsing on the compositor.
-
-     This is CSS rather than a framer loop for the reason Fireflies gives, and
-     it is worth stating in full because the cost was not visible from the
-     component. Driven from JS, an infinite `animate` writes inline style on
-     the main thread every frame, which dirties the paint artifact, which makes
-     Chromium re-run paint and re-layerize the WHOLE document — measured at
-     5.7ms per frame over the homepage's ~1,850 elements, or 2.2s of Layerize
-     across a four-fling scroll. Two 1px hairlines were setting the frame
-     budget for every section on the page.
-
-     They also never stopped: `repeat: Infinity` kept both ticks animating with
-     the hero 10,000px off screen, so the cost was paid for the whole session.
-     A composited transform costs the main thread nothing whether it is on
-     screen or not, so the fix and the off-screen problem close together.
-
-     Reduced motion is handled by the global safety net below, which is the
-     other half of why this belongs in CSS. */
-  @keyframes scroll-tick {
-    0%,
-    100% {
-      transform: scaleY(0.4);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-
-  .scroll-tick {
-    transform-origin: 50% 0;
-    animation: scroll-tick 2s ease-in-out infinite;
-  }
-}
-
-/* The rotating gradient frame drives an animated custom property, so it
-   repaints every frame for as long as it is on screen. Touch devices can't
-   spare that continuous repaint, and the drift is imperceptible in normal use —
-   freeze it to a static angle there. (Unlayered, so it wins over the layered
-   animation above.) */
-@media (pointer: coarse) {
-  .gradient-frame {
-    animation: none;
-  }
 }
 
 /* `.gradient-frame` sped up into a working indicator (the enquiry seal while
-   the post is in flight). Unlike the ambient 14s drift, this one is bounded —
-   it only exists for the seconds a submit takes — and the motion *is* the
-   message, so it stays live on coarse pointers too (after the freeze above,
-   so it wins there). The reduced-motion net below still zeroes it.
+   the post is in flight). It is the ring's only motion: it is bounded — it
+   only exists for the seconds a submit takes — and the motion *is* the
+   message, so it runs on every device. The reduced-motion net below still zeroes it.
    It spins `transform` rather than `--gf-angle`: on the live site Chromium
    never repaints the angle-driven gradient (the computed angle animates but
    the paint stays at its first frame), and a transform runs on the

@@ -28,6 +28,10 @@ export const HERO = {
   // (Hero.jsx bolds the first half in full ink). One string could only be one
   // weight, and at the footnote size it used to render at, the number a couple
   // is actually scanning for was the same whisper as the sentence carrying it.
+  // Captions under the two hero cards. They read "No. 001 · Wedding" and
+  // "No. 002 · Bouquet": catalogue numbers for a catalogue that does not
+  // exist. The word under each card is the part a visitor reads.
+  captions: ['Wedding', 'Bouquet'],
   notePrice: 'From $1000.',
   noteReply: 'Every enquiry answered personally, usually within a few days.',
 }
@@ -338,7 +342,7 @@ export const PACKAGES = {
     title: 'How booking works',
     steps: [
       'Send me your date, your venue and roughly how many guests you would like painted, using the form below.',
-      'I reply within a few days with what I have open on your date and a straightforward quote for your hours.',
+      'I reply within a few days with what I have open on your date and a quote for your hours.',
       'A 50% retainer and a booking agreement hold your date. The balance is due two weeks before the day.',
     ],
   },
@@ -364,7 +368,7 @@ export const PACKAGES = {
     piecesLead: 'That is around',
     piecesTail: 'paintings, most with two guests in them and up to four when a group of friends shares one.',
     keepLine: 'Every guest I paint takes their own painting home on the night.',
-    more: 'Want more of your guests covered? Add live hours, or add the after-event service and I paint the rest in the studio afterwards and post them to you to pass on.',
+    more: 'Want more of your guests covered? Add live hours, or I can paint the rest in the studio afterwards and post them to you to pass on.',
     small: 'Rough numbers to plan around. Groups and pacing vary on the night.',
     // The planner's own next step — carries the chosen hours into the
     // enquiry form so nobody has to retype their own maths.
@@ -453,8 +457,8 @@ export const FAQ = {
           // actually lives. Saying so is the point — a couple who knows the
           // numbers are coming by email does not need them on the page.
           q: 'What happens after we enquire?',
-          a: 'You get a note on screen straight away so you know it arrived, and then a reply from me within a few days. That reply has what I have open on your date, pricing worked out for your hours and your venue, the add-ons with real numbers against them, and what I need from the room. If you would rather talk it through, say so and we will find a time. Nothing is locked in until you are ready: a 50% retainer and a booking agreement is what makes the date yours.',
-          links: [{ phrase: 'after we enquire', href: '/#enquiry' }],
+          a: 'I reply within a few days with what I have open on your date, pricing worked out for your hours and your venue, the add-ons with real numbers against them, and what I need from the room. If you would rather talk it through, mention it in your enquiry and we will find a time. Nothing is locked in until you are ready: a 50% retainer and a booking agreement is what makes the date yours.',
+          links: [{ phrase: 'your enquiry', href: '/#enquiry' }],
         },
         {
           q: 'How do we secure our date?',
@@ -484,7 +488,7 @@ export const FAQ = {
         },
         {
           q: 'How many guests can you paint?',
-          a: 'About 8 paintings an hour, with two guests in most of them, so around 16 of your guests an hour. A three-hour booking covers roughly 48 guests. Groups of up to four can share one painting, so a table of friends counts as one sitting rather than two. If you want more of your guests covered, add live hours, or add the after-event service and I paint the rest in the studio and post them to you to pass on. There is a planner in the packages section that does the maths for your own hours.',
+          a: 'About 8 paintings an hour, with two guests in most of them, so around 16 of your guests an hour. A three-hour booking covers roughly 48 guests. Groups of up to four can share one painting, so a table of friends counts as one sitting rather than two. If you want more of your guests covered, add live hours, or I can paint the rest in the studio afterwards and post them to you to pass on. The packages section works out the numbers for your own hours.',
           links: [
             { phrase: 'packages section', href: '/#offerings' },
           ],
@@ -528,7 +532,7 @@ export const ENQUIRY = {
   title: ['Tell me about', 'your day.'],
   emphasis: 'your day.',
   intro:
-    'Just a few details to start. It comes straight to my inbox and I answer every one myself.',
+    'Just a few details to start. I read and answer every one myself.',
   // Every live option says LIVE PAINTING and names the event. It read
   // "Live on the day / Corporate event or brand activation / Private
   // celebration / Studio commission", where only the first option mentioned
@@ -583,7 +587,7 @@ export const ENQUIRY = {
   // on. Composed from parts, the way the planner's own readout is, so both
   // say the numbers in one voice.
   fromPlanner: {
-    label: 'From the planner',
+    label: 'Your hours',
     hoursTail: 'hours live',
     piecesLead: 'about',
     // Reads back the figure the planner led with, which is now guests.
@@ -592,7 +596,7 @@ export const ENQUIRY = {
     piecesTailPaintings: 'paintings on the night',
     sent: 'Sent with your enquiry.',
     clear: 'Clear',
-    clearLabel: 'Clear the hours carried over from the planner',
+    clearLabel: 'Clear the hours you picked',
   },
   confirm: {
     // `title` is composed with the sender's first name in EnquireForm, e.g.
@@ -633,6 +637,7 @@ export const CORPORATE = {
   emphasis: 'painted',
   lede: 'I paint your guests live in watercolour, right in the room. People stop to watch, and every painting is handed over before anyone leaves.',
   note: 'Based in Melbourne, regularly in Sydney, travelling Australia-wide.',
+  heroCaption: 'Studio study, on cotton paper',
   cta: 'Enquire about your event',
 
   // The borrowed portrait-and-kit stage from the homepage — introduced here
@@ -640,7 +645,7 @@ export const CORPORATE = {
   // section between the hero and the argument.
   painter: {
     label: 'The painter',
-    line: 'The same hands and the same kit as every wedding I paint, set up in your room.',
+    line: 'Everything I paint with fits on one table in your room.',
   },
 
   // The reply card on this page speaks to planners, not couples.
@@ -749,7 +754,7 @@ export const CORPORATE = {
         },
       ],
     },
-    note: 'Every event is a little different, so tell me the shape of yours and I will put a straightforward quote together. A 50% retainer holds the date.',
+    note: 'Every event is a little different, so tell me the shape of yours and I will put a quote together. A 50% retainer holds the date.',
   },
 }
 

@@ -221,13 +221,13 @@ export default function Packages() {
         {/* Base package card — filed as a folder, tab flush-left */}
         <FolderCell
           as="article"
-          peek
-          label="The package"
-          gradient={['#B04A76', '#8C3656']}
           bg={CARD_BG}
           reveal={reveal()}
           topGap="1.5rem"
-          wrapperClassName="col-span-5"
+          // No tab: "The package" repeated the heading under it. The top margin
+          // is the tab height the Add-ons folder beside it still carries, so
+          // the two card bodies keep one top edge.
+          wrapperClassName="col-span-5 lg:mt-[2.25rem]"
           bloom={<CornerBloom from={['blush', 0.341]} to={['blush', 0.276]} />}
           contentClassName="flex h-full flex-col px-7 pb-7"
         >
@@ -362,9 +362,6 @@ export default function Packages() {
         <FolderCell
           as="a"
           href="/faq/"
-          peek
-          label="FAQ"
-          gradient={['#D8DB7A', '#9BA03E']}
           bg={CARD_BG}
           reveal={reveal()}
           hover={!reduce}
@@ -381,12 +378,14 @@ export default function Packages() {
             </span>
             <span>
               <span className="block font-sentient text-xl tracking-[-0.02em] text-ink sm:text-2xl">
+                {/* Solid olive, not the pills' rainbow wash: see the enquiry
+                    heading's "your day." for why. */}
                 {withUnderline('Got a question? Read the FAQ', 'FAQ', {
-                  className: 'text-hero-flow',
+                  className: 'text-terracotta',
                 })}
               </span>
               <span className="mt-1.5 block text-[1rem] leading-[1.55] text-ink-soft">
-                Booking, travel, timing and materials, all answered plainly.
+                Booking, travel, timing and materials.
               </span>
             </span>
           </span>

@@ -144,8 +144,8 @@ export default function CorporatePage() {
                     onError={(e) => (e.currentTarget.style.display = 'none')}
                   />
                 </picture>
-                <figcaption className="bg-paper px-3 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft">
-                  Studio study · Cotton paper
+                <figcaption className="bg-paper px-3 py-2 font-mono text-[0.8125rem] tracking-[0.02em] text-ink-soft">
+                  {CORPORATE.heroCaption}
                 </figcaption>
               </div>
             </motion.figure>
@@ -203,8 +203,7 @@ export default function CorporatePage() {
                 >
                   <CornerBloom from={['apricot', 0.128]} to={['butter', 0.117]} />
                   <div className="relative z-10">
-                    <Drop className="h-5 w-auto" gradient={['#F2E982', '#BCB438']} />
-                    <h3 className="card-title mt-4">{c.h}</h3>
+                    <h3 className="card-title">{c.h}</h3>
                     <p className="mt-3 text-[1.0625rem] leading-[1.65] text-ink-soft">{c.p}</p>
                   </div>
                 </motion.article>

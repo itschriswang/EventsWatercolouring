@@ -173,14 +173,23 @@ export default function Hero({ revealed }) {
         variants={fade}
         initial="hidden"
         animate={state}
-        className="sm:hidden mb-5 flex items-center gap-3"
+        className="sm:hidden mb-5"
       >
-        <span
-          aria-hidden="true"
-          className="block h-px w-5 shrink-0 bg-terracotta opacity-70"
-        />
-        <span className="font-body text-[0.875rem] font-semibold tracking-[0.03em] text-ink">
-          {HERO.eyebrow}
+        <span className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="block h-px w-5 shrink-0 bg-terracotta opacity-70"
+          />
+          <span className="font-body text-[0.875rem] font-semibold tracking-[0.03em] text-ink">
+            {HERO.eyebrow}
+          </span>
+        </span>
+        {/* The place, upright and under the eyebrow. It used to run sideways
+            down the right edge of the artwork, aria-hidden: one of the two
+            facts a stranger scans for first, turned 90° from every other
+            line on the screen and silent to a screen reader. */}
+        <span className="mt-1 block pl-8 font-body text-[0.875rem] font-semibold tracking-[0.03em] text-ink/75">
+          {HERO.place}
         </span>
       </motion.div>
 
@@ -324,7 +333,7 @@ export default function Hero({ revealed }) {
                     {/* 13px, sentence case: the Mynerve floor. These were 11px
                         uppercase at 0.14em, the smallest text in the hero. */}
                     <figcaption className="bg-paper px-3 py-2 font-mono text-[0.8125rem] tracking-[0.02em] text-ink-soft">
-                      No. 001 · Wedding
+                      {HERO.captions[0]}
                     </figcaption>
                   </div>
                 </motion.figure>
@@ -363,36 +372,18 @@ export default function Hero({ revealed }) {
                       />
                     </picture>
                     <figcaption className="bg-paper px-3 py-2 font-mono text-[0.8125rem] tracking-[0.02em] text-ink-soft">
-                      No. 002 · Bouquet
+                      {HERO.captions[1]}
                     </figcaption>
                   </div>
                 </motion.figure>
               </div>
-
-              {/* Vertical location tag — editorial punctuation, mobile only */}
-              <motion.div
-                variants={fade}
-                initial="hidden"
-                animate={state}
-                aria-hidden="true"
-                className="sm:hidden absolute right-0 top-1/2 -translate-y-1/2 translate-x-[80%]"
-              >
-                <span
-                  className="font-mono text-[0.8125rem] tracking-[0.04em] text-ink-soft"
-                  style={{ writingMode: 'vertical-rl' }}
-                >
-                  {HERO.place}
-                </span>
-              </motion.div>
 
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Scroll cue — sm and up only. It used to render on phones too, under
-          the mobile dock and beside the vertical cue on the right edge, so a
-          phone carried two of them. Sentence case: uppercase at 0.22em is the
+      {/* Scroll cue — sm and up only. Sentence case: uppercase at 0.22em is the
           tracked-label voice that this handwritten face reads worst in. */}
       <motion.div
         variants={fade}
@@ -400,28 +391,13 @@ export default function Hero({ revealed }) {
         animate={state}
         className="mt-[clamp(2rem,5vw,4rem)] hidden items-center gap-3 font-mono text-[0.8125rem] tracking-[0.04em] text-ink-soft sm:flex"
       >
-        {/* Plain span, CSS pulse: an infinite framer loop on this hairline was
-            re-layerizing the whole page every frame (see `.scroll-tick` in
-            index.css). Reduced motion is covered by the global CSS net. */}
-        <span className="scroll-tick block h-8 w-px bg-lime" />
+        {/* A still hairline. It pulsed forever, first as a framer loop (which
+            re-layerized the whole page every frame), then in CSS; either way
+            it was motion that reported nothing. Phones have no cue at all: it
+            ran sideways down the right edge, and the dock and the section
+            peeking in below already say there is more. */}
+        <span className="block h-8 w-px bg-lime" />
         Scroll
-      </motion.div>
-
-      {/* Mobile scroll cue — right edge, mirrors desktop cue */}
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        animate={state}
-        aria-hidden="true"
-        className="sm:hidden absolute right-1 top-1/2 -translate-y-1/4 z-20 flex flex-col items-center gap-2"
-      >
-        <span className="scroll-tick block w-px bg-lime" style={{ height: 28 }} />
-        <span
-          className="font-mono text-[0.8125rem] tracking-[0.04em] text-ink-soft"
-          style={{ writingMode: 'vertical-rl' }}
-        >
-          Scroll
-        </span>
       </motion.div>
 
     </section>
